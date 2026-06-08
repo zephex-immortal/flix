@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>flix — terminal media browser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Status bar -->
+        <header id="statusbar">
+            <span class="sb-left"><span class="cyan">◆</span> flix <span class="dim">v0.1</span></span>
+            <span class="sb-right">
+                <span class="key-hint">[?]</span> help
+                <span class="key-hint ml">[/]</span> search
+                <span class="key-hint ml">[j/k]</span> nav
+                <span class="key-hint ml">[q]</span> quit
+            </span>
+        </header>
+
+        <!-- Main content area -->
+        <main id="main">
+            <!-- Welcome / help overlay (shown initially) -->
+            <div id="welcome" class="view active-view">
+                <div class="welcome-box">
+                    <p class="ascii-title">
+                        <span class="cyan">  _____ _ _    _  </span>
+                        <span class="cyan"> |  ___| | |  (_) </span>
+                        <span class="cyan"> | |_  | | |   _  </span>
+                        <span class="cyan"> |  _| | | |  | | </span>
+                        <span class="cyan"> | |   | | |  | | </span>
+                        <span class="cyan"> |_|   |_|_|  |_| </span>
+                    </p>
+                    <p class="subtitle">terminal media browser · powered by tmdb</p>
+                    <div class="help-section">
+                        <p class="help-title"><span class="cyan">$</span> keyboard shortcuts</p>
+                        <div class="help-grid">
+                            <span><span class="key">/</span> search movies &amp; shows</span>
+                            <span><span class="key">j</span> <span class="key">↓</span> move down</span>
+                            <span><span class="key">k</span> <span class="key">↑</span> move up</span>
+                            <span><span class="key">Enter</span> select / open</span>
+                            <span><span class="key">Esc</span> go back / close</span>
+                            <span><span class="key">h</span> home / trending</span>
+                            <span><span class="key">t</span> top rated</span>
+                            <span><span class="key">p</span> popular</span>
+                            <span><span class="key">n</span> now playing</span>
+                            <span><span class="key">r</span> random pick</span>
+                            <span><span class="key">?</span> toggle help</span>
+                            <span><span class="key">q</span> quit tab</span>
+                        </div>
+                    </div>
+                    <div class="welcome-footer">
+                        <span class="blink">▌</span>
+                        <span class="dim">press </span><span class="key">/</span><span class="dim"> to start searching or any key above</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search view -->
+            <div id="search-view" class="view">
+                <div class="search-bar">
+                    <span class="prompt"><span class="cyan">$</span> search &gt;</span>
+                    <input type="text" id="search-input" placeholder="type movie or show name..." autofocus spellcheck="false">
+                    <span class="search-mode" id="search-mode">all</span>
+                </div>
+                <div id="search-results" class="results-list"></div>
+                <div id="search-status" class="results-status"></div>
+            </div>
+
+            <!-- Browse view (trending, popular, etc) -->
+            <div id="browse-view" class="view">
+                <div class="browse-header">
+                    <span class="prompt"><span class="cyan">$</span> <span id="browse-label">trending</span></span>
+                    <span class="browse-controls">
+                        <span class="key-hint">[h]</span> trending
+                        <span class="key-hint ml">[t]</span> top rated
+                        <span class="key-hint ml">[p]</span> popular
+                        <span class="key-hint ml">[n]</span> now playing
+                    </span>
+                </div>
+                <div id="browse-results" class="results-list"></div>
+                <div id="browse-status" class="results-status"></div>
+            </div>
+
+            <!-- Player view -->
+            <div id="player-view" class="view">
+                <div id="player-content"></div>
+            </div>
+            <!-- Detail view -->
+            <div id="detail-view" class="view">
+                <div id="detail-content"></div>
+            </div>
+        </main>
+
+        <!-- Command bar -->
+        <footer id="cmdbar">
+            <span id="cmd-text"><span class="cyan">◆</span> ready — <span class="dim">press / to search, ? for help</span></span>
+            <span id="cmd-status"></span>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
